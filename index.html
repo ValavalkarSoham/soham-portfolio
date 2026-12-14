@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soham Dinesh Valavalkar | Software Developer Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Soham Dinesh Valavalkar — MCA student, Computer Science graduate, and Software Developer skilled in Java, Python, JavaScript, Firebase, Three.js, and AI integrations."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // Prevent flash of wrong theme before paint
+    (function () {
+      const saved = localStorage.getItem("portfolio-theme");
+      const prefersDark =
+        window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="Soham Valavalkar Home">
+        <span class="brand-mark">SV</span>
+        <span class="brand-text">Soham Valavalkar</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle dark mode"
+          title="Toggle dark mode"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="https://github.com/ValavalkarSoham"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-sm btn-outline hide-mobile"
+        >
+          GitHub
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          class="icon-btn mobile-only"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            Open to Entry-Level SDE &amp; Internship Roles
+          </div>
+
+          <h1>
+            Hi, I'm <span class="text-gradient">Soham Dinesh Valavalkar</span>
+          </h1>
+          <p class="hero-subtitle">
+            Computer Science graduate &amp; MCA candidate building clean, functional web applications, AI-integrated tools, 3D browser experiences, and embedded IoT systems.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              Explore Projects
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+
+          <div class="hero-links">
+            <a
+              href="https://www.linkedin.com/in/soham-valavalkar-205309250"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+              </svg>
+              LinkedIn
+            </a>
+            <a
+              href="https://github.com/ValavalkarSoham"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-chip"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"></path>
+              </svg>
+              GitHub
+            </a>
+            <a href="mailto:walawalkarsoham@gmail.com" class="social-chip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              walawalkarsoham@gmail.com
+            </a>
+            <span class="social-chip social-chip-static">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Goa, India
+            </span>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal" aria-label="Quick Profile Overview">
+          <div class="hero-card-header">
+            <div class="avatar-badge">SDV</div>
+            <div>
+              <h2>Soham D. Valavalkar</h2>
+              <p>MCA Student &amp; Software Developer</p>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-value">MCA '26</span>
+              <span class="metric-label">Parul University, Goa</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">Best Performer</span>
+              <span class="metric-label">Elevate Labs Intern</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">6+ Projects</span>
+              <span class="metric-label">Full-Stack, AI, 3D &amp; IoT</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-value">3 Languages</span>
+              <span class="metric-label">EN · HI · MR</span>
+            </div>
+          </div>
+
+          <div class="hero-card-footer">
+            <span class="mono-tag">Java · Python · JS · Firebase · Three.js</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">About Me</span>
+          <h2>Engineering practical software across web, AI, 3D, and IoT</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="card about-summary reveal">
+            <p>
+              I am a Computer Science graduate and current Master of Computer Applications (MCA) student based in Goa, India, passionate about building clean, functional web applications and software tools.
+            </p>
+            <p>
+              Proficient in core software development with <strong>Java, Python, JavaScript, HTML5, CSS3, and Firebase</strong>, I bring hands-on project experience spanning <strong>AI API integrations (Gemini API)</strong>, <strong>3D graphics (Three.js &amp; Unity)</strong>, and <strong>embedded IoT systems (Arduino)</strong>.
+            </p>
+            <p>
+              I am eager to contribute strong analytical capabilities, clean coding practices, and dedicated problem-solving skills to an entry-level software development or internship role.
+            </p>
+          </div>
+
+          <div class="card languages-card reveal">
+            <h3>Languages Spoken</h3>
+            <ul class="lang-list">
+              <li>
+                <span class="lang-name">English</span>
+                <span class="lang-level">Professional</span>
+              </li>
+              <li>
+                <span class="lang-name">Hindi</span>
+                <span class="lang-level">Fluent</span>
+              </li>
+              <li>
+                <span class="lang-name">Marathi</span>
+                <span class="lang-level">Native</span>
+              </li>
+            </ul>
+            <div class="quick-contact-mini">
+              <span>Direct Phone</span>
+              <a href="tel:+917020962557">+91 7020962557</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Technical Skills</span>
+          <h2>Core stack &amp; engineering toolkit</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="card skill-card reveal">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </div>
+            <h3>Languages</h3>
+            <div class="pill-group">
+              <span class="pill">Java</span>
+              <span class="pill">Python</span>
+              <span class="pill">JavaScript (ES6+)</span>
+              <span class="pill">C / C++</span>
+              <span class="pill">HTML5</span>
+              <span class="pill">CSS3</span>
+              <span class="pill">SQL</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                <path d="M3 9h18M9 21V9"></path>
+              </svg>
+            </div>
+            <h3>Frameworks &amp; Web</h3>
+            <div class="pill-group">
+              <span class="pill">Tailwind CSS</span>
+              <span class="pill">Bootstrap</span>
+              <span class="pill">Three.js</span>
+              <span class="pill">REST APIs</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"></path>
+              </svg>
+            </div>
+            <h3>Databases &amp; Cloud</h3>
+            <div class="pill-group">
+              <span class="pill">Firebase Firestore</span>
+              <span class="pill">Firebase Auth</span>
+              <span class="pill">Realtime DB</span>
+              <span class="pill">Firebase Hosting</span>
+              <span class="pill">MySQL</span>
+            </div>
+          </div>
+
+          <div class="card skill-card reveal">
+            <div class="skill-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+              </svg>
+            </div>
+            <h3>Tools &amp; Platforms</h3>
+            <div class="pill-group">
+              <span class="pill">Git</span>
+              <span class="pill">GitHub</span>
+              <span class="pill">Unity Engine</span>
+              <span class="pill">Arduino IDE</span>
+              <span class="pill">Gemini API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience & Certifications Section -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Experience &amp; Recognition</span>
+          <h2>Internship &amp; verified achievements</h2>
+        </div>
+
+        <div class="experience-grid">
+          <article class="card experience-card reveal">
+            <div class="exp-top">
+              <div>
+                <div class="exp-badge-row">
+                  <span class="badge badge-blue">Internship</span>
+                  <span class="badge badge-gold">Best Performer</span>
+                </div>
+                <h3>Web Development Intern</h3>
+                <p class="exp-org">Elevate Labs &middot; Skill India &amp; MSME Recognized Program</p>
+              </div>
+              <span class="exp-date">May 2025 – June 2025</span>
+            </div>
+
+            <ul class="exp-list">
+              <li>
+                Developed and styled responsive web layouts and interactive front-end components using modern web standards.
+              </li>
+              <li>
+                Collaborated on real-world client-driven tasks, practicing clean code, code reviews, and structured Git workflows.
+              </li>
+              <li>
+                Awarded the <strong>"Best Performer"</strong> badge for demonstrating high technical precision, problem-solving, and dedication.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card cert-card reveal">
+            <div class="cert-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="6"></circle>
+                <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+              </svg>
+            </div>
+            <h3>Certifications &amp; Achievements</h3>
+            <p class="cert-title">
+              Certificate of Completion &amp; Best Performer
+            </p>
+            <p class="cert-meta">
+              Web Development Internship, Elevate Labs (Skill India &amp; MSME verified, June 2025)
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header-row reveal">
+          <div class="section-header">
+            <span class="section-eyebrow">Featured Projects</span>
+            <h2>Selected engineering &amp; software builds</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects by category">
+            <button class="filter-btn active" type="button" data-filter="all" role="tab" aria-selected="true">All</button>
+            <button class="filter-btn" type="button" data-filter="web-ai" role="tab" aria-selected="false">Web &amp; Full-Stack</button>
+            <button class="filter-btn" type="button" data-filter="3d-game" role="tab" aria-selected="false">3D &amp; Game</button>
+            <button class="filter-btn" type="button" data-filter="iot" role="tab" aria-selected="false">IoT</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1 -->
+          <article class="card project-card reveal" data-category="web-ai">
+            <div class="project-header">
+              <span class="project-type">Featured &middot; MERN + WebSockets</span>
+              <a
+                href="https://github.com/ValavalkarSoham"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+                aria-label="View TransitX on GitHub"
+                title="View on GitHub"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+            <h3>TransitX – Bus Tracking &amp; Management System</h3>
+            <ul class="project-bullets">
+              <li>Built a full-stack MERN bus tracking platform with role-based portals for Passengers, Drivers, and Admins secured by JWT authentication.</li>
+              <li>Implemented real-time GPS coordinate broadcasting and live ETA updates via Socket.IO WebSockets.</li>
+              <li>Integrated interactive Leaflet.js / OpenStreetMap route overlays and an automated GPS trip simulator.</li>
+            </ul>
+            <div class="tech-tags">
+              <span>React</span>
+              <span>Node.js</span>
+              <span>Express.js</span>
+              <span>MongoDB</span>
+              <span>Socket.IO</span>
+              <span>Leaflet.js</span>
+              <span>Tailwind CSS</span>
+              <span>JWT</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card project-card reveal" data-category="web-ai 3d-game">
+            <div class="project-header">
+              <span class="project-type">Featured &middot; AI + 3D Web</span>
+              <a
+                href="https://github.com/ValavalkarSoham"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+                aria-label="View Chitrashala on GitHub"
+                title="View on GitHub"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+            <h3>Chitrashala – AI-Assisted Custom Marketplace</h3>
+            <ul class="project-bullets">
+              <li>Engineered an interactive e-commerce platform for digital artists featuring drag-and-drop customization modules.</li>
+              <li>Integrated Google Gemini API for creative prompts and Firebase for real-time data storage and secure authentication.</li>
+              <li>Implemented Three.js for interactive 3D visual rendering and custom preview capabilities directly within the browser.</li>
+            </ul>
+            <div class="tech-tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>Bootstrap</span>
+              <span>Three.js</span>
+              <span>Firebase</span>
+              <span>Gemini API</span>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="card project-card reveal" data-category="web-ai">
+            <div class="project-header">
+              <span class="project-type">Real-Time Web App</span>
+              <a
+                href="https://github.com/ValavalkarSoham"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+                aria-label="View AI Smart Campus Notice Board on GitHub"
+                title="View on GitHub"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+            <h3>AI Smart Campus Notice Board</h3>
+            <ul class="project-bullets">
+              <li>Designed a centralized notice management hub to streamline and automate campus-wide administrative announcements.</li>
+              <li>Integrated Firebase real-time database synchronization to deliver instant broadcast updates across student dashboards.</li>
+            </ul>
+            <div class="tech-tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+              <span>Tailwind CSS</span>
+              <span>Firebase</span>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="card project-card reveal" data-category="web-ai">
+            <div class="project-header">
+              <span class="project-type">Responsive UI</span>
+              <a
+                href="https://github.com/ValavalkarSoham"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+                aria-label="View Netflix Front-End Clone on GitHub"
+                title="View on GitHub"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+            <h3>Netflix Front-End Clone</h3>
+            <ul class="project-bullets">
+              <li>Crafted a fully responsive streaming interface clone with CSS Flexbox/Grid layouts and dynamic DOM interactions.</li>
+            </ul>
+            <div class="tech-tags">
+              <span>HTML5</span>
+              <span>CSS3</span>
+              <span>JavaScript</span>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="card project-card reveal" data-category="3d-game">
+            <div class="project-header">
+              <span class="project-type">3D Game Development</span>
+              <a
+                href="https://github.com/ValavalkarSoham"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+                aria-label="View FPS Shooter 3D Game on GitHub"
+                title="View on GitHub"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+            <h3>FPS Shooter 3D Game</h3>
+            <ul class="project-bullets">
+              <li>Developed a 3D first-person shooter game implementing player physics, AI enemy behavior, collision detection, and weapon mechanics.</li>
+            </ul>
+            <div class="tech-tags">
+              <span>Unity Engine</span>
+              <span>C#</span>
+            </div>
+          </article>
+
+          <!-- Project 5 -->
+          <article class="card project-card reveal" data-category="iot">
+            <div class="project-header">
+              <span class="project-type">Embedded IoT</span>
+              <a
+                href="https://github.com/ValavalkarSoham"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="project-link"
+                aria-label="View IoT TDS Water Quality Monitor on GitHub"
+                title="View on GitHub"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+            </div>
+            <h3>IoT TDS Water Quality Monitor</h3>
+            <ul class="project-bullets">
+              <li>Programmed an Arduino-based monitoring system using TDS sensors to read, calculate, and display water purity levels in real time.</li>
+            </ul>
+            <div class="tech-tags">
+              <span>Arduino</span>
+              <span>C/C++</span>
+              <span>Hardware Sensors</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects-cta reveal">
+          <a
+            href="https://github.com/ValavalkarSoham"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            View All Repositories on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Section -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Education</span>
+          <h2>Academic background</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="card timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <h3>Master of Computer Applications (MCA)</h3>
+                <span class="badge badge-blue">Pursuing (Expected 2026)</span>
+              </div>
+              <p class="timeline-inst">Parul University, Goa</p>
+            </div>
+          </div>
+
+          <div class="card timeline-item reveal">
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <div class="timeline-top">
+                <h3>Bachelor of Science in Computer Science (B.Sc. CS)</h3>
+                <span class="badge badge-neutral">Completed</span>
+              </div>
+              <p class="timeline-inst">Dnyanprassarak Mandal's College and Research Centre (DMC), Assagao, Goa</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">Contact</span>
+          <h2>Let's connect</h2>
+          <p class="section-desc">
+            Looking for an entry-level software developer or intern? Reach out directly via email, phone, or social links.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-cards reveal">
+            <a href="mailto:walawalkarsoham@gmail.com" class="card contact-card">
+              <span class="contact-label">Email</span>
+              <span class="contact-value">walawalkarsoham@gmail.com</span>
+            </a>
+
+            <a href="tel:+917020962557" class="card contact-card">
+              <span class="contact-label">Phone</span>
+              <span class="contact-value">+91 7020962557</span>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/soham-valavalkar-205309250"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card contact-card"
+            >
+              <span class="contact-label">LinkedIn</span>
+              <span class="contact-value">linkedin.com/in/soham-valavalkar-205309250</span>
+            </a>
+
+            <a
+              href="https://github.com/ValavalkarSoham"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="card contact-card"
+            >
+              <span class="contact-label">GitHub</span>
+              <span class="contact-value">github.com/ValavalkarSoham</span>
+            </a>
+          </div>
+
+          <form class="card contact-form reveal" id="contact-form">
+            <h3>Send a Quick Message</h3>
+            <div class="form-group">
+              <label for="sender-name">Your Name</label>
+              <input id="sender-name" name="name" type="text" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="sender-email">Your Email</label>
+              <input id="sender-email" name="email" type="email" placeholder="jane@company.com" required />
+            </div>
+            <div class="form-group">
+              <label for="sender-message">Message</label>
+              <textarea id="sender-message" name="message" rows="4" placeholder="Hi Soham, I'd like to connect regarding..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Compose Email</button>
+            <p class="form-note" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year"></span> Soham Dinesh Valavalkar. Built with clean HTML, CSS &amp; JavaScript.</p>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/soham-valavalkar-205309250" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/ValavalkarSoham" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:walawalkarsoham@gmail.com">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
